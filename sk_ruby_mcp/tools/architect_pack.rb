@@ -13,7 +13,8 @@ module SkRubyMcp
             PlacePerimeter.new(session: session, attach: attach),
             ListGroups.new(session: session, attach: attach),
             SiteMetrics.new(session: session, attach: attach),
-            GridOpenings.new(session: session, attach: attach)
+            GridOpenings.new(session: session, attach: attach),
+            ResizeGroup.new(session: session, attach: attach)
           ]
         end
       end
