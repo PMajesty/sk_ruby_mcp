@@ -424,9 +424,9 @@ class ArchitectPackTest < Minitest::Test
     assert_equal ['Этаж 01', 'Этаж 02', 'Этаж 03', 'Этаж 04', 'Этаж 05'], all
   end
 
-  def test_instances_lists_five_tools
+  def test_instances_lists_six_tools
     names = Pack.instances(session: @session, attach: @attach).map(&:name)
-    assert_equal %w[place_box place_perimeter list_groups site_metrics grid_openings], names
+    assert_equal %w[place_box place_perimeter list_groups site_metrics grid_openings resize_group], names
   end
 
   def test_list_groups_is_read_only
