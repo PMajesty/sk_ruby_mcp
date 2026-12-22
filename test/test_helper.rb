@@ -12,9 +12,9 @@ SOURCE_ROOT = File.expand_path('../sk_ruby_mcp', __dir__)
   runtime/output_capture runtime/ensure_active_model runtime/model_snapshot runtime/skp_header
   runtime/path_probe runtime/sketchup_document_bridge runtime/path_identity runtime/local_path runtime/deferred
   runtime/document_pending runtime/save_policy runtime/document_session runtime/tool_call_gate runtime/ruby_executor
-  runtime/viewport_capture runtime/architect_math runtime/scene_geometry runtime/architect_ops
+  runtime/viewport_capture runtime/architect_math runtime/scene_geometry runtime/architect_ops runtime/group_resize_ops
   runtime/facade_math runtime/facade_scene runtime/facade_ops runtime/facade_capture
-  tools/tool_support tools/model_tool tools/execute_ruby tools/session_tools tools/model_look
+  tools/tool_support tools/model_tool tools/resize_group tools/execute_ruby tools/session_tools tools/model_look
   tools/architect_pack tools/facade_pack
   protocol/json_rpc protocol/mcp_handler
   transport/http_connection transport/router transport/loopback_guard transport/mcp_endpoint transport/http_server
