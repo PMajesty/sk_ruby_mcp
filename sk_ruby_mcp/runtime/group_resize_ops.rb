@@ -170,6 +170,7 @@ module SkRubyMcp
       def find_group_path(segments)
         entities = @model.entities
         parent_transform = Geom::Transformation.new
+        target_parent_transform = nil
         parent_entities = entities
         group = nil
 
@@ -182,6 +183,7 @@ module SkRubyMcp
 
           group = candidates.first
           parent_entities = entities
+          target_parent_transform = parent_transform
           parent_transform = parent_transform * group.transformation
           entities = group.entities
         end
@@ -189,14 +191,8 @@ module SkRubyMcp
         {
           group: group,
           parent_entities: parent_entities,
-          parent_transform: parent_transform * identity_transform_inverse(group.transformation)
+          parent_transform: target_parent_transform
         }
-      end
-
-      def identity_transform_inverse(_last_transformation)
-        # find_group_path stores the transform of the target as well; remove it to
-        # return the transform of its parent coordinate system.
-        @last_target_parent_transform
       end
 
       def group_entity?(entity)
@@ -215,10 +211,6 @@ module SkRubyMcp
         entities.to_a.select do |entity|
           !entity.equal?(target) && (group_entity?(entity) || component_entity?(entity))
         end
-      end
-
-      def identity_transform
-        Geom::Transformation.new
       end
 
       def bounds_for(entity)
