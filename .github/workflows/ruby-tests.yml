@@ -25,4 +25,4 @@ jobs:
       - name: Install test dependency
         run: gem install minitest -v 5.25.4 --no-document
       - name: Run unit tests
-        run: ruby -Itest -e 'Dir["test/*_test.rb"].sort.each { |file| require_relative file }'
+        run: ruby -Itest -e 'Dir["test/*_test.rb"].sort.each { |file| require File.expand_path(file) }'
