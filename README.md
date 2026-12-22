@@ -1,6 +1,6 @@
 # SK Ruby MCP
 
-An MCP server that runs inside desktop SketchUp as a Ruby extension. Any MCP client that speaks HTTP connects to `http://127.0.0.1:7891/mcp` and gets the document tools, `execute_ruby`, `model_look`, the architect pack (`place_box`, `place_perimeter`, `list_groups`, `site_metrics`, `grid_openings`) and the façade pack (`facade_faces`, `facade_place_openings`, `facade_place_bands`, `facade_paint`, `facade_list`, `facade_remove`, `facade_verify`, `facade_capture`). All of those tools are on by default. Turn a pack off from **Plugins or Extensions → SK Ruby MCP → Settings...** if you want a smaller `tools/list`.
+An MCP server that runs inside desktop SketchUp as a Ruby extension. Any MCP client that speaks HTTP connects to `http://127.0.0.1:7891/mcp` and gets the document tools, `execute_ruby`, `model_look`, the architect pack (`place_box`, `place_perimeter`, `list_groups`, `site_metrics`, `grid_openings`, `resize_group`) and the façade pack (`facade_faces`, `facade_place_openings`, `facade_place_bands`, `facade_paint`, `facade_list`, `facade_remove`, `facade_verify`, `facade_capture`). All of those tools are on by default. Turn a pack off from **Plugins or Extensions → SK Ruby MCP → Settings...** if you want a smaller `tools/list`.
 
 No second process, no modelling UI, no gems. Ruby stdlib only. Settings use SketchUp's own dialog, not a web page.
 
@@ -220,8 +220,8 @@ sk_ruby_mcp/
   transport/            HTTP server and pump, router, loopback guard, /mcp endpoint
   runtime/              document session, save policy, skp header, path identity, local path,
                         Ruby executor, viewport capture, scene_geometry mixin,
-                        architect math / ops, facade math / scene / ops / capture
-  tools/                document tools, model_look, execute_ruby, architect_pack, facade_pack
+                        architect math / ops, group resize ops, facade math / scene / ops / capture
+  tools/                document tools, model_look, execute_ruby, resize_group, architect_pack, facade_pack
   assets/blank.skp      fallback blank for model_new
 test/                   minitest, no SketchUp required
 eval/                   live checks against a running SketchUp
