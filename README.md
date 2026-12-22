@@ -1,6 +1,6 @@
 # SK Ruby MCP
 
-An MCP server that runs inside desktop SketchUp as a Ruby extension. Any MCP client that speaks HTTP connects to `http://127.0.0.1:7891/mcp` and gets the document tools, `execute_ruby`, `model_look`, the architect pack (`place_box`, `place_perimeter`, `list_groups`, `site_metrics`, `grid_openings`) and the façade pack (`facade_faces`, `facade_place_openings`, `facade_place_bands`, `facade_paint`, `facade_list`, `facade_remove`, `facade_verify`, `facade_capture`). All of those tools are on by default. Turn a pack off from **Plugins or Extensions → SK Ruby MCP → Settings...** if you want a smaller `tools/list`.
+An MCP server that runs inside desktop SketchUp as a Ruby extension. Any MCP client that speaks HTTP connects to `http://127.0.0.1:7891/mcp` and gets the document tools, `execute_ruby`, `model_look`, the architect pack (`place_box`, `place_perimeter`, `list_groups`, `site_metrics`, `grid_openings`, `resize_group`) and the façade pack (`facade_faces`, `facade_place_openings`, `facade_place_bands`, `facade_paint`, `facade_list`, `facade_remove`, `facade_verify`, `facade_capture`). All of those tools are on by default. Turn a pack off from **Plugins or Extensions → SK Ruby MCP → Settings...** if you want a smaller `tools/list`.
 
 No second process, no modelling UI, no gems. Ruby stdlib only. Settings use SketchUp's own dialog, not a web page.
 
@@ -100,6 +100,7 @@ Architect pack, on by default. Turn it off with **Plugins or Extensions → SK R
 | `list_groups` | `max_depth`, `max_items` | Nested groups with bounds in metres. Deeper than `model_status` (default depth 8, 120 rows). |
 | `site_metrics` | `site_w_m`, `site_d_m`, `site_area_m2`, `storey_h_m`, `min_height_m` | Footprint, coverage, crude GFA. `groups_union_m2` is the XY union of top-level boxes. Groups shorter than `min_height_m` (default 1 m) are skipped. |
 | `grid_openings` | `group_name`, `facing`, `cols`, `rows`, `width_m`, `height_m`, `sill_m`, `margin_m`, `all_storeys`, `skip_ground`, `skip_storeys` | Punch a regular window grid as inner loops on the wall face, not cutting components. `sill_m` is the first-row height; leftover height is not pushed under the first row. `all_storeys` punches nested floor groups; `skip_storeys` drops that many lowest floors (`skip_ground` is 1). |
+| `resize_group` | `group_path`, `axis`, `target_size_mm`, `anchor`, `check_collisions` | Resize one group at an exact nested path. World axes: X width, Y depth, Z height. Units are millimetres. Preserves `min`/`center`/`max` anchor and other axes; preflights and post-checks sibling axis-aligned bounding boxes. Only world-axis-aligned group transforms are supported; this is a conservative AABB check, not a solid-intersection proof. |
 
 Façade pack, on by default. Turn it off the same way (`facade_pack` false). It details one named group or component at a time from a schedule, and never cuts the wall: openings are glued cutting components, bands are proud groups, so `facade_remove` gives the plain mass back. File paths must be absolute local paths (not a network share). SketchUp would resolve a relative path against its own working directory; the server refuses those.
 
@@ -219,8 +220,8 @@ sk_ruby_mcp/
   transport/            HTTP server and pump, router, loopback guard, /mcp endpoint
   runtime/              document session, save policy, skp header, path identity, local path,
                         Ruby executor, viewport capture, scene_geometry mixin,
-                        architect math / ops, facade math / scene / ops / capture
-  tools/                document tools, model_look, execute_ruby, architect_pack, facade_pack
+                        architect math / ops, group resize ops, facade math / scene / ops / capture
+  tools/                document tools, model_look, execute_ruby, resize_group, architect_pack, facade_pack
   assets/blank.skp      fallback blank for model_new
 test/                   minitest, no SketchUp required
 eval/                   live checks against a running SketchUp
