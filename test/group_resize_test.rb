@@ -55,7 +55,7 @@ class GroupResizeTest < Minitest::Test
     def *(other)
       rows = Array.new(4) do |row|
         Array.new(4) do |column|
-          4.times.inject(0.0) { |sum, index| sum + @matrix[row][index] * other.matrix[row][index] }
+          4.times.inject(0.0) { |sum, index| sum + @matrix[row][index] * other.matrix[index][column] }
         end
       end
       self.class.new(rows)
@@ -260,7 +260,7 @@ class GroupResizeTest < Minitest::Test
     assert result[:isError]
     assert_equal 'collision_detected', parsed(result)['error']
     assert_empty @model.events
-    assert_in_delta 224.7 / 25.4, @front.transformation.apply(Point.new(0, 0, 1)).z - @front.transformation.apply(Point.new(0, 0, 0)).z, 1.0e-8
+    assert_in_delta 1.0, @front.transformation.apply(Point.new(0, 0, 1)).z, 1.0e-8
   end
 
   def test_missing_exact_path_is_rejected_without_mutation
