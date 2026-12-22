@@ -1,0 +1,27 @@
+name: Ruby tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feature/safe-resize-group]
+
+jobs:
+  test:
+    name: Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['2.7.8', '3.3.0']
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+      - name: Install test dependency
+        run: gem install minitest -v "~> 5.0" --no-document
+      - name: Run unit tests
+        run: ruby -Itest -e 'Dir["test/*_test.rb"].sort.each { |file| require_relative file }'
