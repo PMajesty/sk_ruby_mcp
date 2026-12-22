@@ -92,6 +92,7 @@ class AppTest < Minitest::Test
     handler = listed_handler
     names = tool_names(handler)
     assert_includes names, 'place_box'
+    assert_includes names, 'resize_group'
     assert_includes names, 'facade_faces'
     instructions = handler.handle(TestSupport.json_rpc('initialize', { 'protocolVersion' => '2025-11-25' }))[:result][:instructions]
     assert_includes instructions, App::PACK_NOTE
